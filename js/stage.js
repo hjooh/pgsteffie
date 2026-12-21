@@ -59,7 +59,7 @@ function drawnBox(src) { // the part of a PNG that isn't transparent
 
 // Fits the drawn part of src into a w x h box, standing on the bottom edge.
 export async function fit(holder, src, w, h, middle = false) {
-  const el = img(src);
+  const el = img(src, { visibility: "hidden" }); // shown once it's sized, so it never flashes big
   holder.prepend(el);
   try {
     const b = await drawnBox(src);
@@ -68,6 +68,7 @@ export async function fit(holder, src, w, h, middle = false) {
       width: px(b.W * s), height: px(b.H * s),
       left: px((w - b.w * s) / 2 - b.x * s),
       top: px((middle ? (h - b.h * s) / 2 : h - b.h * s) - b.y * s),
+      visibility: "",
     });
   } catch { el.style.visibility = "hidden"; }
 }
