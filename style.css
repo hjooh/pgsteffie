@@ -124,6 +124,16 @@ body[data-room="cafe"]    { --top: #86a371; --bottom: #a97d5a; --wall: #e3ebd3; 
 }
 #line { margin: 0; font-weight: 700; font-size: 44px; line-height: 1.3; white-space: pre-line; text-wrap: pretty; }
 #line .rest { visibility: hidden; }
+
+/* *words like this* in a line: bold and a little bigger, in pink and purple */
+.sparkle {
+  font-weight: 700;
+  font-size: 1.08em;
+  background: linear-gradient(90deg, #c2477a, #8a52c9);
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+}
+.sparkle .rest { color: transparent; }
 #controls { position: absolute; left: 44px; right: 44px; bottom: 30px; display: flex; gap: 18px; align-items: center; }
 
 /* Her choices, floating above the scene */

@@ -37,23 +37,35 @@ const clean = (s) => s.trim().replace(/\s+/g, " ").slice(0, TRIM);
 
 /* ---- talking ---- */
 
+// Wrap words in *stars* in a line to make them bold and sparkly.
+const pieces = (text) => text.split(/(\*[^*]+\*)/).filter(Boolean)
+  .map((t) => (t.startsWith("*") ? { t: t.slice(1, -1), fancy: true } : { t, fancy: false }));
+
+// Draws the first n letters, with the rest there but invisible so lines don't jump.
+function draw(parts, n) {
+  let left = n;
+  return parts.map(({ t, fancy }) => {
+    const shown = t.slice(0, Math.max(0, left));
+    left -= t.length;
+    return make("span", { className: fancy ? "sparkle" : "" }, shown, make("span", { className: "rest" }, t.slice(shown.length)));
+  });
+}
+
 function type(text) {
+  const parts = pieces(text), plain = parts.map((p) => p.t).join("");
   panel.hidden = false;
   clear();
-  live.textContent = text;
+  live.textContent = plain;
   return promise((done) => {
     const mine = run;
-    const shown = make("span"), rest = make("span", { className: "rest" }, text);
-    line.replaceChildren(shown, rest);
     let i = 0;
-    const finish = () => { shown.textContent = text; rest.textContent = ""; onTap = null; clearInterval(timer); done(); };
+    const finish = () => { line.replaceChildren(...draw(parts, plain.length)); onTap = null; clearInterval(timer); done(); };
     const timer = setInterval(() => {
       if (mine !== run) return clearInterval(timer);
-      i++;
-      shown.textContent = text.slice(0, i);
-      rest.textContent = text.slice(i);
-      if (i >= text.length) finish();
+      line.replaceChildren(...draw(parts, ++i));
+      if (i >= plain.length) finish();
     }, 24);
+    line.replaceChildren(...draw(parts, 0));
     onTap = finish;
     if (calm.matches) finish();
   });

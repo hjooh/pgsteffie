@@ -44,7 +44,7 @@ const scenes = [
   },
 
   async function pickFamiliar() {
-    await ui.say("welcome to the potion shop!\n(it’s always midnight in here. we don’t talk about it.)");
+    await ui.say("welcome to the potion shop!\n(it’s always midnight in here. we don’t ask.)");
     a.familiar = await ui.choose({
       text: "store policy: nobody works alone (safety reasons). pick a familiar.",
       options: FAMILIARS, columns: 4, onPick: (o) => stage.setFamiliar(o, true), confirm: (o) => o.label, ask: "what is it?",
@@ -54,7 +54,7 @@ const scenes = [
 
   async function uhOh() {
     await ui.say(
-      "shoot! it’s your first day and we’re already out of essence of stefanie!\n...don’t ask why we stock that.",
+      "shoot! it’s your first day and we’re already out of *essence of stefanie*!\n(don’t ask why we stock that.)",
       "it’s up to you to make a new batch. here’s the recipe:",
     );
     await ui.sayThen("“step 1: pick whatever feels most like you.”\nhuh. that’s the whole recipe.", "roll up my sleeves and get started");
@@ -117,7 +117,7 @@ function textScene(key, text, placeholder) {
 
 async function buildDrink() {
   let d = {};
-  const asked = []; // what d looked like before each question, for "go back!"
+  const asked = []; // what d looked like before each question, for "change the last one"
   const nextQuestion = () => {
     if (!d.temp) return ["temp", "and to drink? go ahead, be picky.", ["hot", "iced"]];
     if (!d.size) return ["size", "what size?", ["small", "medium", "large"]];
@@ -180,7 +180,7 @@ async function ending() {
     };
   }));
   await ui.wait(1500);
-  await ui.sayAnd("wait a minute... it can't be... YOU’RE stefanie?", stage.surprise);
+  await ui.sayAnd("wait. your name tag. YOU’RE stefanie?", stage.surprise);
   stage.confetti(a.color);
   await ui.sayThen("no wonder it came out perfect.", "see what’s in it");
   showLabel();
@@ -211,7 +211,7 @@ function showLabel() {
     const result = await share(text);
     if (result === "sent") status.textContent = "delivered! claire has your recipe now. see you at the party.";
     if (result === "failed") status.textContent = "oops... the owl got lost. tap “copy my answers” and text them to claire instead.";
-  } }, "share (with claire, please)");
+  } }, "share with claire");
   const copyButton = make("button", { className: "btn wide plain", onclick: async () => {
     if (await copy(text)) { status.textContent = "copied! now paste it in a text to claire."; return; }
     status.textContent = "select this and copy it:";
