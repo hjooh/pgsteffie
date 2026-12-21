@@ -1,0 +1,23 @@
+Drink pieces
+
+Stacking order, back to front
+  Iced: straw, cold-liquid (tinted), cold-milk, ice-cube (repeated), cold-cup, order-label
+  Hot:  steam, hot-liquid (tinted), hot-milk, hot-cup, order-label
+
+Ice:    light 2 cubes, regular 4, extra 6, about 124 px wide on the 600 x 900 cup
+Size:   scale the whole cup from its bottom edge: small 85%, medium 100%, large 115%
+Label:  only for "something else" orders, with her text on top
+
+Suggested liquid colors (starting points, adjust to taste)
+  coffee        #7a4e34
+  matcha        #a9c46c
+  black tea     #b5653a
+  green tea     #cfd48a
+  jasmine tea   #e6d596
+  earl grey     #a9704a
+  chai          #c98f58
+  strawberry    #ee7f8b
+  mango         #f7b045
+  peach         #f8b08a
+  lemon         #f6df6a
+  other         #b79be0
