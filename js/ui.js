@@ -1,6 +1,6 @@
 // The text bubble and every kind of question.
 import { fit, make } from "./stage.js";
-import { searchSongs } from "./songs.js";
+import { debug, lastProblem, searchSongs } from "./songs.js";
 
 const $ = (s) => document.querySelector(s);
 const stage = $("#stage"), panel = $("#panel"), line = $("#line"), controls = $("#controls"), live = $("#live");
@@ -148,7 +148,7 @@ export async function quick({ text, options, other, back, onPick }) {
     field.oninput = update;
     field.onkeydown = (e) => { if (e.key === "Enter" && !go.disabled) go.click(); };
     go.onclick = () => { const v = answer(); clear(); done(v); };
-    const undo = make("button", { className: "link", onclick: () => { clear(); done("back"); } }, "go back!");
+    const undo = make("button", { className: "link", onclick: () => { clear(); done("back"); } }, "change the last one");
     show([make("div", { className: "pills" }, ...pills), field], back ? [undo, go] : [go]);
   });
 }
@@ -199,6 +199,7 @@ export async function askSong({ text, confirm }) {
       try { found = await searchSongs(q); } catch { /* typed answer still works */ }
       if (mine !== latest) return;
       hint.textContent = found.length ? "tap yours, or keep what you typed." : "couldn’t find it, but what you typed works too.";
+      if (debug && !found.length) hint.textContent += `\n(${lastProblem})`;
       const rows = found.map((s) => {
         const b = make("button", { className: "song", "aria-pressed": "false" },
           make("img", { src: s.art, alt: "" }), make("div", {}, make("b", {}, s.title), make("small", {}, s.artist)));
@@ -207,7 +208,7 @@ export async function askSong({ text, confirm }) {
       });
       list.replaceChildren(...rows);
     };
-    field.oninput = () => { song = null; go.disabled = !clean(field.value); clearTimeout(timer); timer = setTimeout(search, 450); };
+    field.oninput = () => { song = null; go.disabled = !clean(field.value); clearTimeout(timer); timer = setTimeout(search, 700); };
     field.onkeydown = (e) => { if (e.key === "Enter") { clearTimeout(timer); search(); field.blur(); } };
     go.onclick = () => { latest++; clearTimeout(timer); const v = song || { title: clean(field.value) }; clear(); done(v); };
     show([field, hint, list], [go]);
