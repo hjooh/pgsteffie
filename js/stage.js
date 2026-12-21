@@ -163,10 +163,18 @@ function mix(a, b, t) {
 
 export function setDrink(d) {
   if (!d?.temp) return swap(over, "drink");
+  const el = drinkArt(d);
+  el.id = "drink";
+  el.classList.add("layer");
+  Object.assign(el.style, { left: px(d.temp === "iced" ? 430 : 450), top: px(1300 - 855), transform: `scale(${0.56 * (SIZES[d.size] || 1)})` });
+  swap(over, "drink", el);
+}
+
+// The whole cup as one 600 x 900 piece, used on the counter and on the recipe card.
+export function drinkArt(d) {
   const cold = d.temp === "iced", kind = cold ? "cold" : "hot";
   const milky = d.milk && d.milk !== "none";
-  const el = make("div", { id: "drink", className: "layer", style: {
-    left: px(cold ? 430 : 450), top: px(1300 - 855), transform: `scale(${0.56 * (SIZES[d.size] || 1)})` } });
+  const el = make("div", { className: "drink" });
   el.append(img(ART.drink(cold ? "straw" : "steam")));
   if (d.base && (d.flavor || !FLAVORS[d.base])) { // tea and fruity stay empty until she picks which one
     const color = DRINK_COLORS[d.flavor] || DRINK_COLORS[d.base];
@@ -178,7 +186,7 @@ export function setDrink(d) {
   el.append(img(ART.drink(kind + "-cup")));
   if (d.base === "other" && d.text) el.append(make("div", { className: "order", style: { left: px(cold ? 165 : 124), top: px(cold ? 590 : 570) } },
     img(ART.drink("order-label")), make("span", {}, d.text)));
-  swap(over, "drink", el);
+  return el;
 }
 
 /* ---- cauldron ---- */

@@ -3,7 +3,7 @@ import { ALL_ART, FAMILIARS, FLAVORS, FOODS, OUTFITS, PLAIN_BREW, SAVE_KEY, UTEN
 import * as stage from "./stage.js";
 import * as ui from "./ui.js";
 import { loadSong, muteSong, playSong, stopSong } from "./songs.js";
-import { copy, share, songText, summary } from "./share.js";
+import { copy, drinkText, pickText, share, songText, summary } from "./share.js";
 
 const { make } = stage;
 const $ = (s) => document.querySelector(s);
@@ -166,7 +166,7 @@ async function ending() {
   await ui.wait(400);
   stage.flash(false);
   await ui.wait(700);
-  await ui.mutter("one fresh batch of essence of stefanie. go on, open it.");
+  await ui.mutter("one fresh batch of *essence of stefanie*. go on, open it.");
   await ui.alive(new Promise((done) => {
     potion.disabled = false;
     potion.classList.add("ready");
@@ -222,6 +222,8 @@ function showLabel() {
   // Her potion and familiar stand on the top edge of the card
   const pet = make("div", { className: "sitter pet", "aria-hidden": "true" });
   stage.fit(pet, familiar.img, 220, 190);
+  const plate = make("span", { className: "plate", "aria-hidden": "true" });
+  stage.fit(plate, FOODS.find((f) => f.id === a.food.id).img, 130, 120);
   const tool = make("span", { className: "tool", "aria-hidden": "true" });
   stage.fit(tool, spoon.img, 40, 150, true);
 
@@ -234,6 +236,8 @@ function showLabel() {
     row("sugar", a.drink.sweet, make("span", { className: "stars", "aria-hidden": "true" }, ...[1, 2, 3].map((n) => star(n <= sweet)))),
     make("div", { className: "mix" }, make("span", {}, "ingredients"),
       make("ul", {}, ...[a.character, a.rewatch, a.secret, songText(a.song)].map((x) => make("li", {}, x)))),
+    make("div", { className: "cafe-order" }, make("div", {}, plate, make("p", {}, "breakfast", make("b", {}, pickText(a.food)))),
+      make("div", {}, make("span", { className: "cup", role: "img", "aria-label": "her drink" }, stage.drinkArt(a.drink)), make("p", {}, "to drink", make("b", {}, drinkText(a.drink))))),
     make("div", { className: "pair" },
       make("div", {}, tool, make("p", {}, "stirred with", make("b", {}, a.utensil))),
       make("div", {}, make("span", { className: "tinyjar", role: "img", "aria-label": `a jar of ${a.hated}` }, make("span", {}, ...stage.jarArt(a.hated))),
