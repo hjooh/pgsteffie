@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#94705c">
+  <title>now hiring: one (1) part timer</title>
+  <link rel="icon" href="assets/potion/sparkle.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Wobbly outline used by the text bubble -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="wobble">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="4"/>
+      <feDisplacementMap in="SourceGraphic" scale="10" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
+  <div id="frame">
+  <main id="stage">
+    <div id="scene" aria-hidden="true"></div>
+    <div id="fx" aria-hidden="true"></div>
+    <div id="flash" aria-hidden="true"></div>
+
+    <button id="back" class="corner" hidden>back</button>
+    <button id="mute" class="corner" hidden aria-pressed="false">mute</button>
+
+    <section id="panel" class="bubble" hidden>
+      <p id="line"></p>
+      <div id="controls"></div>
+    </section>
+    <div id="card" hidden></div>
+    <p id="live" class="sr" aria-live="polite"></p>
+  </main>
+  </div>
+
+  <noscript>this one needs JavaScript turned on.</noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
