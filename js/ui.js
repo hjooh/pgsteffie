@@ -160,7 +160,7 @@ export async function quick({ text, options, other, back, onPick }) {
     field.oninput = update;
     field.onkeydown = (e) => { if (e.key === "Enter" && !go.disabled) go.click(); };
     go.onclick = () => { const v = answer(); clear(); done(v); };
-    const undo = make("button", { className: "link", onclick: () => { clear(); done("back"); } }, "change the last one");
+    const undo = make("button", { className: "link", onclick: () => { clear(); done("back"); } }, "go back!");
     show([make("div", { className: "pills" }, ...pills), field], back ? [undo, go] : [go]);
   });
 }
